@@ -1,0 +1,7 @@
+docker network create \
+  --driver macvlan \
+  --opt parent=eth0 \
+  --ipv6 \
+  --subnet=$HOST_MASK::/64 \
+  --gateway=$HOST_MASK::1 \
+  macvlan-net

@@ -1,0 +1,15 @@
+services:
+  hello:
+    build: .
+    networks:
+      macvlan-net:
+        ipv6_address: $HOST_IP
+    environment:
+      HOST: $HOST_IP
+      PORT: "443"
+      LOG_LEVEL: "info"
+    restart: unless-stopped
+
+networks:
+  macvlan-net:
+    external: true
