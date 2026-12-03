@@ -6,10 +6,17 @@ services:
         ipv6_address: $HOST_IP
     environment:
       HOST: $HOST_IP
-      PORT: "443"
+      PORT: "8080"
       LOG_LEVEL: "info"
     restart: unless-stopped
 
 networks:
   macvlan-net:
-    external: true
+    driver: macvlan
+    driver_opts:
+      parent: eno2
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: $SUBNET 
+          gateway: $GATEWAY  

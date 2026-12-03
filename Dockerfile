@@ -8,8 +8,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py main.py ./
 
 ENV HOST=:: \
-    PORT=443 \
+    PORT=8080 \
     LOG_LEVEL=info
 
-EXPOSE 443
+EXPOSE 8080
 CMD ["python", "main.py"]
