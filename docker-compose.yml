@@ -6,7 +6,7 @@ services:
         ipv6_address: $HOST_IP
     environment:
       HOST: $HOST_IP
-      PORT: "8080"
+      PORT: "80"
       LOG_LEVEL: "info"
     restart: unless-stopped
 

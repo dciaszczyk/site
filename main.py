@@ -3,7 +3,7 @@ import uvicorn
 
 if __name__ == "__main__":
     host = os.getenv("HOST", "::")
-    port = int(os.getenv("PORT", "8080"))
+    port = int(os.getenv("PORT", "80"))
     log_level = os.getenv("LOG_LEVEL", "info")
 
     uvicorn.run(
